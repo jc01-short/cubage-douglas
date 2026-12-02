@@ -485,3 +485,38 @@ button:disabled {
     min-height: 50px;
   }
 }
+
+/* Certains styles de labels ne doivent pas neutraliser l’attribut hidden. */
+#d130Label[hidden] {
+  display: none;
+}
+
+.couples-table {
+  overflow-x: auto;
+}
+
+#couplesTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+#couplesTable th,
+#couplesTable td {
+  padding: 10px;
+  border: 1px solid #afc2b4;
+  text-align: left;
+}
+
+#couplesTable td:last-child {
+  min-width: 120px;
+}
+
+#couplesTable tbody button {
+  min-height: 42px;
+  padding: 8px 12px;
+}
+
+#couplesParcel {
+  font-weight: 750;
+}
