@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#195c35">
+  <title>Analyse PC — Cubage Douglas</title>
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="analyse.css">
+  <script src="analyse.js" defer></script>
+</head>
+<body>
+  <header class="analysis-topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⌂</span>
+        <div>
+          <p class="eyebrow">Cubage Douglas</p>
+          <h1>Analyse des relevés</h1>
+        </div>
+      </div>
+      <a class="button-link light" href="index.html">← Relevés terrain</a>
+    </div>
+  </header>
+
+  <main class="analysis-shell">
+    <section class="analysis-card intro-card">
+      <span class="page-badge">Analyse PC</span>
+      <h2>Centraliser les exports de terrain</h2>
+      <p>Importez les fichiers CSV issus des téléphones pour préparer leur analyse statistique. Les données restent dans ce navigateur et ne sont envoyées vers aucun serveur.</p>
+    </section>
+
+    <section class="analysis-card" aria-labelledby="importTitle">
+      <div class="section-heading">
+        <div>
+          <p class="step-label">Étape 1 · Import</p>
+          <h2 id="importTitle">Fichiers de relevés</h2>
+        </div>
+        <button id="resetAnalysis" class="secondary-button" type="button" hidden>Réinitialiser</button>
+      </div>
+      <div id="dropZone" class="drop-zone">
+        <input id="csvFiles" type="file" accept=".csv,text/csv" multiple hidden>
+        <label for="csvFiles" class="button-link">Choisir des fichiers CSV</label>
+        <p>ou déposez-les dans cette zone</p>
+        <small>Formats acceptés : profils.csv, tiges.csv et couples.csv. Import multiple possible.</small>
+      </div>
+      <p id="importMessage" class="import-message" role="status" aria-live="polite">Aucun fichier importé.</p>
+    </section>
+
+    <section class="summary-grid" aria-label="Résumé des imports">
+      <article class="summary-card"><span>Fichiers acceptés</span><strong id="statFiles">0</strong></article>
+      <article class="summary-card"><span>Parcelles identifiées</span><strong id="statParcels">0</strong></article>
+      <article class="summary-card"><span>Lignes exploitables</span><strong id="statRows">0</strong></article>
+      <article class="summary-card"><span>Alertes d’import</span><strong id="statErrors">0</strong></article>
+    </section>
+
+    <section class="analysis-card" aria-labelledby="filesTitle">
+      <div class="section-heading">
+        <div>
+          <p class="step-label">Inventaire</p>
+          <h2 id="filesTitle">Fichiers reconnus</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fichier</th><th>Type</th><th>Lignes</th><th>Parcelles</th><th>État</th></tr></thead>
+          <tbody id="fileTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="analysis-card" aria-labelledby="previewTitle">
+      <div class="section-heading preview-heading">
+        <div>
+          <p class="step-label">Contrôle visuel</p>
+          <h2 id="previewTitle">Aperçu des données</h2>
+        </div>
+        <label class="preview-select">Fichier affiché
+          <select id="previewFile" disabled></select>
+        </label>
+      </div>
+      <p id="previewInfo" class="muted">Importez un fichier pour afficher ses premières lignes.</p>
+      <div class="table-wrap">
+        <table id="previewTable"></table>
+      </div>
+    </section>
+
+    <section class="analysis-card next-step">
+      <p class="step-label">Étape suivante</p>
+      <h2>Traitement statistique</h2>
+      <p>La prochaine version ajoutera les statistiques par parcelle : moyennes, écarts-types, intervalles de confiance, distributions et normalité. Ces indicateurs ne sont pas encore calculés dans cette première version.</p>
+    </section>
+  </main>
+
+  <footer class="analysis-footer">Cubage Douglas · Analyse locale des exports terrain</footer>
+</body>
+</html>
